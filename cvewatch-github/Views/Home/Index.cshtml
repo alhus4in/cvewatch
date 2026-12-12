@@ -1,0 +1,239 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["Page"] = "home";
+    ViewData["OnLoad"] = "start()";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+@section Head {
+    <!-- Internal CSS -->
+    <style>
+        .jump-bar {
+            background-color: #111a2e;
+            border: 1px solid #22314f;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            box-shadow: 0px 4px 12px black;
+        }
+
+        .jump-bar span {
+            color: #94a3b8;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .jump-bar a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px 8px 5px 0px;
+            background-color: #1b2a47;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            border-radius: 25px;
+        }
+
+        .jump-bar a:hover {
+            background-color: #38bdf8;
+            color: #060a14;
+        }
+    </style>
+}
+
+    <div class="hero">
+        <!-- Embedded script -->
+        <h2 id="greeting"></h2>
+        <script>
+            var now = new Date();
+            var hour = now.getHours(); // current hour (0-23)
+            var userName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.UserName)); // empty for visitors
+            var greeting = "Good Evening";
+
+            if (hour < 12)
+                greeting = "Good Morning";
+            if (hour >= 12) {
+                if (hour < 18)
+                    greeting = "Good Afternoon";
+            }
+            if (userName != "")
+                greeting = greeting + ", " + userName;
+            document.getElementById("greeting").textContent = greeting + "!";
+        </script>
+        <h1>Know the exploits before they hit you</h1>
+        <p>CVEWatch tracks software vulnerabilities (CVEs) in one place. Each entry shows what is affected, how serious it is and when it was published.</p>
+        <p class="muted meta">Today: <span id="today"></span>
+            @if (Model.LastUpdated != null)
+            {
+                <span>&nbsp;&nbsp;|&nbsp;&nbsp;Data last updated: @Model.LastUpdated.Value.ToString("d MMMM yyyy")</span>
+            }
+        </p>
+    </div>
+
+    <div class="stat">
+        <span class="num" id="statTotal">@Model.Total</span>
+        Tracked CVEs
+    </div>
+    <div class="stat s-critical">
+        <span class="num" style="color: #ef4444;" id="statCritical">@Model.Critical</span>
+        Critical
+    </div>
+    <div class="stat s-high">
+        <span class="num" style="color: #f97316;" id="statHigh">@Model.High</span>
+        High
+    </div>
+    <div class="stat last s-medium">
+        <span class="num" style="color: #eab308;" id="statMedium">@Model.Medium</span>
+        Medium
+    </div>
+    <div class="clear"></div>
+
+    <!-- Internal linking -->
+    <div class="jump-bar">
+        <span>Jump to:</span>
+        <a href="#latest">Latest CVEs</a>
+        <a href="#famous">Major past CVEs</a>
+        <a href="#severity">Severity guide</a>
+        <a href="#safe">Stay safe</a>
+    </div>
+
+    <div class="card filter-bar">
+        <h2>Search CVEs</h2>
+        <!-- the form sends the search to the server, which looks in the database -->
+        <form asp-controller="Home" asp-action="ShowSearchFormResult" method="get">
+            <input type="text" id="searchBox" name="SearchCve" value="@Model.Search" placeholder="Search by ID, product or description" onkeyup="applyFilters()">
+            <button type="submit" class="btn">Search</button>
+        </form>
+        <p>Show only:
+            <button type="button" class="btn small" onclick="setLevel('All')">All</button>
+            <button type="button" class="btn small" onclick="setLevel('Critical')">Critical</button>
+            <button type="button" class="btn small" onclick="setLevel('High')">High</button>
+            <button type="button" class="btn small" onclick="setLevel('Medium')">Medium</button>
+            <a asp-controller="Home" asp-action="Index" class="btn small">Reset</a>
+        </p>
+        <p id="filterMsg" class="muted">
+            @if (Model.Search != "")
+            {
+                var found = Model.Latest.Concat(Model.Past).Select(c => c.Id).Distinct().Count(); // a CVE in both tables counts once
+                @:Database search for "@Model.Search": @found found.
+            }
+        </p>
+    </div>
+
+    <section id="latest" class="card">
+        <span class="badge">New</span>
+        @if (isAdmin)
+        {
+            <a asp-controller="Cves" asp-action="Create" class="btn small right">Add CVE</a>
+        }
+        <h2>Latest CVEs</h2>
+        <p class="muted">Actively exploited vulnerabilities reported in the last week.</p>
+        <table id="latestTable">
+            <tr>
+                <th>CVE ID</th>
+                <th>Product</th>
+                <th>Severity</th>
+                <th>CVSS</th>
+                <th>Reported</th>
+                <th>Description</th>
+                @if (isAdmin)
+                {
+                    <th>Admin</th>
+                }
+            </tr>
+            @foreach (var c in Model.Latest)
+            {
+                <tr>
+                    <td><a href="https://nvd.nist.gov/vuln/detail/@c.CveId">@c.CveId</a></td>
+                    <td>@c.Product</td>
+                    <td><span class="pill @c.Severity.ToLower()">@c.Severity</span></td>
+                    <td>@c.Cvss.ToString("0.0")</td>
+                    <td>@c.Published.ToString("yyyy-MM-dd")</td>
+                    <td>@c.Description</td>
+                    @if (isAdmin)
+                    {
+                        <td class="nowrap">
+                            <a asp-controller="Cves" asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                            <a asp-controller="Cves" asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </table>
+        <p class="muted">Sources: CISA Known Exploited Vulnerabilities catalog, The Hacker News, Help Net Security</p>
+    </section>
+
+    <section id="famous" class="card">
+        <h2>Major past CVEs</h2>
+        <table id="pastTable">
+            <tr>
+                <th>CVE ID</th>
+                <th>Name</th>
+                <th>Severity</th>
+                <th>CVSS</th>
+                <th>Published</th>
+                <th>Description</th>
+                @if (isAdmin)
+                {
+                    <th>Admin</th>
+                }
+            </tr>
+            @foreach (var c in Model.Past)
+            {
+                <tr>
+                    <td><a href="https://nvd.nist.gov/vuln/detail/@c.CveId">@c.CveId</a></td>
+                    <td>@c.Product</td>
+                    <td><span class="pill @c.Severity.ToLower()">@c.Severity</span></td>
+                    <td>@c.Cvss.ToString("0.0")</td>
+                    <td>@c.Published.ToString("yyyy-MM-dd")</td>
+                    <td>@c.Description</td>
+                    @if (isAdmin)
+                    {
+                        <td class="nowrap">
+                            <a asp-controller="Cves" asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                            <a asp-controller="Cves" asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </table>
+        <p class="muted">Source: National Vulnerability Database (NVD)</p>
+    </section>
+
+    <section id="tips" class="card">
+        <h2>Security tip</h2>
+        <img id="tipImg" class="tip-img" src="~/tip1.svg" alt="Security tip icon" width="90" height="90">
+        <p id="tipText"></p>
+        <button type="button" class="btn" onclick="nextTip()">Next tip</button>
+        <div class="clear"></div>
+    </section>
+
+    <section id="severity" class="card">
+        <button type="button" class="btn small right" id="btnSeverity" onclick="toggleSection('severityBody', 'btnSeverity')">Hide</button>
+        <h2>Severity guide</h2>
+        <article id="severityBody">
+            <p>Every CVE gets a CVSS score from 0 to 10. The higher the score, the faster you should patch.</p>
+            <ul>
+                <li><strong>Critical (9.0 to 10.0):</strong> patch immediately</li>
+                <li><strong>High (7.0 to 8.9):</strong> patch within a few days</li>
+                <li><strong>Medium (4.0 to 6.9):</strong> patch within a week or two</li>
+                <li><strong>Low (0.1 to 3.9):</strong> patch during normal maintenance</li>
+            </ul>
+        </article>
+    </section>
+
+    <section id="safe" class="card">
+        <button type="button" class="btn small right" id="btnSafe" onclick="toggleSection('safeBody', 'btnSafe')">Hide</button>
+        <h2>How to stay safe</h2>
+        <article id="safeBody">
+            <ol>
+                <li>Turn on automatic updates for your system and apps.</li>
+                <li>Patch Critical and High CVEs first.</li>
+                <li>Remove software you no longer use.</li>
+                <li>Check the vendor's security page for fixes.</li>
+            </ol>
+            <p style="color: #94a3b8; font-size: 14px;">Tip: a CVE ID looks like CVE-YEAR-NUMBER.</p>
+        </article>
+    </section>
