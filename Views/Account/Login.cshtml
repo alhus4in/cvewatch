@@ -1,0 +1,29 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Page"] = "login";
+    ViewData["Width"] = "narrow";
+}
+
+    <h1>Login</h1>
+
+    <section class="card">
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" novalidate onsubmit="return validateLogin()" onreset="clearErrors()">
+            <div asp-validation-summary="All" class="error"></div>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="@Model.Email" placeholder="you@example.com" onblur="checkEmail()">
+            <span class="error" id="emailError"></span>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" onblur="checkLoginPassword()">
+            <span class="error" id="passwordError"></span>
+            <button type="button" class="btn small" id="showBtn" onclick="togglePassword('password', 'showBtn')">Show password</button>
+
+            <p><input type="checkbox" id="remember" name="remember" value="true" checked="@Model.Remember">
+            <label for="remember" style="display: inline;">Remember me</label></p>
+
+            <button type="submit" class="btn">Log in</button>
+        </form>
+        <p>No account yet? <a asp-controller="Account" asp-action="Signup">Sign up here</a>.</p>
+    </section>

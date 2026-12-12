@@ -1,0 +1,507 @@
+/* CVEWatch - external stylesheet shared by all pages */
+
+/* ---------- Page basics ---------- */
+html {
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding-top: 70px;
+    background-color: #0b1220;
+    background-image: radial-gradient(ellipse at 50% 0%, #12233f 0%, #0b1220 60%);
+    background-attachment: fixed;
+    color: #e5ecf6;
+    line-height: 1.5;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #38bdf8;
+}
+
+a:hover {
+    color: white;
+}
+
+h1 {
+    color: white;
+    text-shadow: 0px 2px 14px rgba(56, 189, 248, 0.35);
+}
+
+h2 {
+    color: white;
+}
+
+/* ---------- Master page: header + menu (same on every page) ---------- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #060a14;
+    border-bottom: 3px solid #38bdf8;
+    box-shadow: 0px 3px 10px black;
+    z-index: 10; /* layering: header stays above the page content */
+}
+
+/* same width as the page content, so the logo, menu and account box line up with it */
+.header-inner {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+header img {
+    margin: 0px 25px 0px 0px;
+}
+
+header ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex: 1;
+}
+
+header li {
+    display: block;
+}
+
+header li a {
+    display: block;
+    line-height: 20px;
+    padding: 20px 15px;
+    color: white;
+    text-decoration: none;
+}
+
+/* the page you are on */
+header li a.active {
+    color: #38bdf8;
+    font-weight: bold;
+    box-shadow: inset 0px -3px 0px #38bdf8; /* line under the current page */
+}
+
+header li a:hover {
+    background-color: #38bdf8;
+    color: #060a14;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    flex: 1 0 auto; /* pushes the footer to the bottom on short pages */
+    margin: 25px auto;
+}
+
+/* smaller container for the Login and Sign up forms */
+.narrow {
+    max-width: 480px;
+}
+
+.clear {
+    clear: both;
+}
+
+.right {
+    float: right;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #060a14;
+    color: #94a3b8;
+    border-top: 1px solid #22314f;
+}
+
+/* ---------- General classes ---------- */
+.hero {
+    background-image: linear-gradient(to right, #0f2a4a, #111a2e);
+    border: 1px solid #22314f;
+    border-radius: 12px;
+    padding: 32px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0px 4px 12px black;
+}
+
+/* the greeting above the main title */
+.hero h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+.hero h1 {
+    margin: 6px 0px 14px 0px;
+    font-size: 40px;
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 70ch;
+}
+
+.hero .meta {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.card {
+    position: relative;
+    background-color: #111a2e;
+    border: 1px solid #22314f;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0px 4px 12px black;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 15px;
+    background-color: #dc2626;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 15px;
+    z-index: 5; /* layering: badge sits on top of the card */
+}
+
+.muted {
+    color: #94a3b8;
+}
+
+/* ---------- Stat boxes ---------- */
+.stat {
+    float: left;
+    width: 23.5%;
+    margin-right: 2%;
+    margin-bottom: 25px;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #111a2e;
+    color: #94a3b8;
+    border: 1px solid #22314f;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px black;
+}
+
+.last {
+    margin-right: 0;
+}
+
+.stat {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-top: 3px solid #38bdf8;
+}
+
+.stat.s-critical {
+    border-top-color: #ef4444;
+}
+
+.stat.s-high {
+    border-top-color: #f97316;
+}
+
+.stat.s-medium {
+    border-top-color: #eab308;
+}
+
+.stat .num {
+    display: block;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    background-color: #38bdf8;
+    color: #060a14;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: white;
+}
+
+.btn.small {
+    padding: 6px 14px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #1b2a47;
+    color: #38bdf8;
+    text-align: left;
+    padding: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #22314f;
+}
+
+tr:hover td {
+    background-color: #16223a;
+}
+
+/* keep CVE IDs and dates on one line */
+td:first-child,
+td:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* ---------- Severity colours ---------- */
+.pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.critical {
+    background-color: #dc2626;
+    color: white;
+}
+
+.high {
+    background-color: #c2410c; /* dark enough for white text to be readable */
+    color: white;
+}
+
+.medium {
+    background-color: #eab308;
+    color: #111111;
+}
+
+.low {
+    background-color: #16a34a;
+    color: white;
+}
+
+/* ---------- Search and filter bar (Home page) ---------- */
+.filter-bar input,
+.filter-bar select {
+    padding: 10px;
+    background-color: #0b1220;
+    color: white;
+    border: 1px solid #3b4d70;
+    border-radius: 6px;
+    margin: 0px 10px 10px 0px;
+}
+
+.filter-bar input {
+    width: 320px;
+    max-width: 100%;
+}
+
+.filter-bar .btn {
+    margin: 0px 8px 8px 0px;
+}
+
+.tip-img {
+    float: left;
+    margin-right: 20px;
+}
+
+/* ---------- Forms (Login and Sign up) ---------- */
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #0b1220;
+    color: white;
+    border: 1px solid #3b4d70;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* keyboard users can see where they are */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* highlight the box you are typing in */
+input:focus {
+    outline: 2px solid #38bdf8;
+}
+
+.error {
+    display: block;
+    min-height: 18px;
+    color: #f87171;
+    font-size: 14px;
+}
+
+#strength {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ---------- Account box in the header (shown when signed in) ---------- */
+.account {
+    height: 60px;
+    margin: 0px 0px 0px auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* "Signed in as" on top, the name under it */
+.account .who {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.account .who strong {
+    color: white;
+    font-size: 15px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account form {
+    display: inline;
+    margin: 0;
+}
+
+.account .btn.small {
+    margin: 0;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* small screens: keep the name, drop the words "Signed in as" */
+@media (max-width: 900px) {
+    .account .who small {
+        display: none;
+    }
+}
+
+/* ---------- Message under the menu (logged in, logged out, CVE added...) ---------- */
+.notice {
+    background-color: #0f2a4a;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    box-shadow: 0px 4px 12px black;
+}
+
+/* ---------- Links that look like buttons ---------- */
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* ---------- Extra form fields (Add and Edit CVE) ---------- */
+form input[type="number"],
+form input[type="date"],
+form select {
+    width: 100%;
+    padding: 10px;
+    background-color: #0b1220;
+    color: white;
+    border: 1px solid #3b4d70;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+
+/* ---------- Server messages and the search row ---------- */
+/* an empty message area takes no space */
+.validation-summary-valid {
+    display: none;
+}
+
+.validation-summary-errors ul {
+    margin: 0px 0px 8px 0px;
+    padding-left: 18px;
+}
+
+/* search box and button on one line */
+.filter-bar form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.filter-bar form input[type="text"] {
+    flex: 1;
+    margin: 0;
+}
+
+.filter-bar form .btn {
+    margin: 0;
+}
+
+/* space between a table and the buttons under it (Delete page) */
+table + form {
+    margin-top: 18px;
+}

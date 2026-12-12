@@ -1,0 +1,17 @@
+@model Cve
+@{
+    ViewData["Title"] = "Edit CVE";
+    ViewData["Page"] = "home";
+    ViewData["Width"] = "narrow";
+    ViewData["OnLoad"] = "showSeverity()";
+}
+
+    <h1>Edit a CVE</h1>
+
+    <section class="card">
+        <form asp-controller="Cves" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <partial name="_CveForm" model="Model" />
+            <button type="submit" class="btn">Save changes</button>
+            <a asp-controller="Home" asp-action="Index" class="btn">Cancel</a>
+        </form>
+    </section>
